@@ -2,6 +2,7 @@
 
 - **TypeScript** — obey the `typescript-functional-style` skill for every `**/*.{ts,tsx,js,jsx}` file. Read `~/.agents/skills/typescript-functional-style/SKILL.md` before writing code.
 - **Vue SFC** — obey the `vue-sfc-structure` skill for every `**/*.vue` file. Read `~/.agents/skills/vue-sfc-structure/SKILL.md` before writing code.
+- **SoybeanAdmin 约定** — 改前端代码前读 `.agents/skills/soybean-admin/SKILL.md`（项目结构、关键约定与常用写法）。
 
 These rules are mandatory: read the skill instead of guessing the convention, and follow it even for small edits.
 
