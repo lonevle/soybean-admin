@@ -13,9 +13,6 @@ export default defineConfig(configEnv => {
 
   return {
     base: viteEnv.VITE_BASE_URL,
-    staged: {
-      '*': 'vp check --fix'
-    },
     lint,
     fmt: {
       ...fmt,
