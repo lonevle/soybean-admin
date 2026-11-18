@@ -5,11 +5,11 @@ export const REG_PHONE =
   /^[1](([3][0-9])|([4][01456789])|([5][012356789])|([6][2567])|([7][0-8])|([8][0-9])|([9][012356789]))[0-9]{8}$/;
 
 /**
- * Password reg
+ * 密码正则
  *
- * 6-18 characters, including letters, numbers, and underscores
+ * 通用规则：6-32 位，不含空白字符，不限制字符类型
  */
-export const REG_PWD = /^\w{6,18}$/;
+export const REG_PWD = /^\S{6,32}$/;
 
 /** Email reg */
 export const REG_EMAIL = /^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
