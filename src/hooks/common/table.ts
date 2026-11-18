@@ -29,9 +29,6 @@ const SELECTION_KEY = '__selection__';
 const EXPAND_KEY = '__expand__';
 
 export function useNaiveTable<ResponseData, ApiData>(options: UseNaiveTableOptions<ResponseData, ApiData, false>) {
-  const scope = effectScope();
-  const appStore = useAppStore();
-
   const result = useTable<ResponseData, ApiData, NaiveUI.TableColumn<ApiData>, false>({
     ...options,
     getColumnChecks: cols => getColumnChecks(cols, options.getColumnVisible),
@@ -43,19 +40,6 @@ export function useNaiveTable<ResponseData, ApiData>(options: UseNaiveTableOptio
     return result.columns.value.reduce((acc, column) => {
       return acc + Number(column.width ?? column.minWidth ?? 120);
     }, 0);
-  });
-
-  scope.run(() => {
-    watch(
-      () => appStore.locale,
-      () => {
-        result.reloadColumns();
-      }
-    );
-  });
-
-  onScopeDispose(() => {
-    scope.stop();
   });
 
   return {
@@ -146,13 +130,6 @@ export function useNaivePaginatedTable<ResponseData, ApiData>(
   }
 
   scope.run(() => {
-    watch(
-      () => appStore.locale,
-      () => {
-        result.reloadColumns();
-      }
-    );
-
     watch(paginationParams, async newVal => {
       await options.onPaginationParamsChange?.(newVal);
 

@@ -1,4 +1,15 @@
-const local: App.I18n.Schema = {
+import type { RouteKey } from '@elegant-router/types';
+
+const route: Record<Exclude<RouteKey, 'root' | 'not-found'>, string> = {
+  login: '登录',
+  403: '无权限',
+  404: '页面不存在',
+  500: '服务器错误',
+  'iframe-page': '外链页面',
+  home: '首页'
+};
+
+const local = {
   system: {
     title: 'Soybean 管理系统',
     updateTitle: '系统版本更新通知',
@@ -203,10 +214,6 @@ const local: App.I18n.Schema = {
         enableTime: '显示当前时间',
         timeFormat: '时间格式'
       },
-      multilingual: {
-        title: '多语言设置',
-        visible: '显示多语言按钮'
-      },
       globalSearch: {
         title: '全局搜索设置',
         visible: '显示全局搜索按钮'
@@ -219,14 +226,7 @@ const local: App.I18n.Schema = {
       resetSuccessMsg: '重置成功'
     }
   },
-  route: {
-    login: '登录',
-    403: '无权限',
-    404: '页面不存在',
-    500: '服务器错误',
-    'iframe-page': '外链页面',
-    home: '首页'
-  },
+  route,
   page: {
     login: {
       common: {
@@ -316,7 +316,7 @@ const local: App.I18n.Schema = {
     },
     pwd: {
       required: '请输入密码',
-      invalid: '密码格式不正确，6-18位字符，包含字母、数字、下划线'
+      invalid: '密码格式不正确，6-32位字符，不能包含空格'
     },
     confirmPwd: {
       required: '请输入确认密码',

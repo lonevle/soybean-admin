@@ -1,20 +1,16 @@
-import { effectScope, nextTick, onScopeDispose, ref, watch } from 'vue';
-import { breakpointsTailwind, useBreakpoints, useEventListener, useTitle } from '@vueuse/core';
+import { effectScope, nextTick, onScopeDispose, watch } from 'vue';
+import { breakpointsTailwind, useBreakpoints, useEventListener } from '@vueuse/core';
 import { defineStore } from 'pinia';
 import { useBoolean } from '@sa/hooks';
 import { localStg } from '@/utils/storage';
-import { $t, setLocale } from '@/locales';
 import { setDayjsLocale } from '@/locales/dayjs';
-import { router } from '@/router';
 import { SetupStoreId } from '@/enum';
 import { useRouteStore } from '../route';
-import { useTabStore } from '../tab';
 import { useThemeStore } from '../theme';
 
 export const useAppStore = defineStore(SetupStoreId.App, () => {
   const themeStore = useThemeStore();
   const routeStore = useRouteStore();
-  const tabStore = useTabStore();
   const scope = effectScope();
   const breakpoints = useBreakpoints(breakpointsTailwind);
   const { bool: themeDrawerVisible, setTrue: openThemeDrawer, setFalse: closeThemeDrawer } = useBoolean();
@@ -49,36 +45,8 @@ export const useAppStore = defineStore(SetupStoreId.App, () => {
     routeStore.resetRouteCache();
   }
 
-  const locale = ref<App.I18n.LangType>(localStg.get('lang') || 'zh-CN');
-
-  const localeOptions: App.I18n.LangOption[] = [
-    {
-      label: '中文',
-      key: 'zh-CN'
-    },
-    {
-      label: 'English',
-      key: 'en-US'
-    }
-  ];
-
-  function changeLocale(lang: App.I18n.LangType) {
-    locale.value = lang;
-    setLocale(lang);
-    localStg.set('lang', lang);
-  }
-
-  /** Update document title by locale */
-  function updateDocumentTitleByLocale() {
-    const { i18nKey, title } = router.currentRoute.value.meta;
-
-    const documentTitle = i18nKey ? $t(i18nKey) : title;
-
-    useTitle(documentTitle);
-  }
-
   function init() {
-    setDayjsLocale(locale.value);
+    setDayjsLocale();
   }
 
   // watch store
@@ -113,21 +81,7 @@ export const useAppStore = defineStore(SetupStoreId.App, () => {
       { immediate: true }
     );
 
-    // watch locale
-    watch(locale, () => {
-      // update document title by locale
-      updateDocumentTitleByLocale();
-
-      // update global menus by locale
-      routeStore.updateGlobalMenusByLocale();
-
-      // update tabs by locale
-      tabStore.updateTabsByLocale();
-
-      // set dayjs locale
-      setDayjsLocale(locale.value);
     });
-  });
 
   // cache mixSiderFixed
   useEventListener(window, 'beforeunload', () => {
@@ -147,9 +101,6 @@ export const useAppStore = defineStore(SetupStoreId.App, () => {
     reloadFlag,
     reloadPage,
     fullContent,
-    locale,
-    localeOptions,
-    changeLocale,
     themeDrawerVisible,
     openThemeDrawer,
     closeThemeDrawer,
