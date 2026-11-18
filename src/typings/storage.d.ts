@@ -3,6 +3,8 @@ declare namespace StorageType {
   interface Session {
     /** The theme color */
     themeColor: string;
+    /** The path to return to after the OIDC login */
+    oidcRedirect: string;
     // /**
     //  * the theme settings
     //  */

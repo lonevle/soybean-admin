@@ -6,6 +6,7 @@ const route: Record<Exclude<RouteKey, 'root' | 'not-found'>, string> = {
   404: '页面不存在',
   500: '服务器错误',
   'iframe-page': '外链页面',
+  'oidc-callback': '登录回调',
   home: '首页'
 };
 
@@ -250,6 +251,7 @@ const local = {
         register: '注册账号',
         otherAccountLogin: '其他账号登录',
         otherLoginMode: '其他登录方式',
+        pocketIdLogin: '使用 Pocket ID 登录',
         superAdmin: '超级管理员',
         admin: '管理员',
         user: '普通用户'
@@ -273,6 +275,9 @@ const local = {
       bindWeChat: {
         title: '绑定微信'
       }
+    },
+    oidcCallback: {
+      failed: '登录失败，请重试'
     },
     home: {
       branchDesc:

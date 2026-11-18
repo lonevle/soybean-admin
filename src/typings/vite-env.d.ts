@@ -80,6 +80,15 @@ declare namespace Env {
      */
     readonly VITE_AUTH_ROUTE_MODE: 'static' | 'dynamic';
     /**
+     * The login providers, separated by commas
+     *
+     * - password: account and password login
+     * - oidc: Pocket ID login
+     */
+    readonly VITE_AUTH_PROVIDERS?: string;
+    /** The authorize entry of the OIDC provider, provided by the backend */
+    readonly VITE_OIDC_AUTHORIZE_URL?: string;
+    /**
      * The home route key
      *
      * It only has effect when the auth route mode is static, if the route mode is dynamic, the home route key is

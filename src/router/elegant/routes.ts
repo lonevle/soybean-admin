@@ -74,5 +74,16 @@ export const generatedRoutes: GeneratedRoute[] = [
       constant: true,
       hideInMenu: true
     }
+  },
+  {
+    name: 'oidc-callback',
+    path: '/oidc-callback',
+    component: 'layout.blank$view.oidc-callback',
+    meta: {
+      title: 'oidc-callback',
+      i18nKey: 'route.oidc-callback',
+      constant: true,
+      hideInMenu: true
+    }
   }
 ];

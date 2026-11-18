@@ -23,6 +23,23 @@ export function fetchGetUserInfo() {
 }
 
 /**
+ * Exchange the OIDC callback code for the local login token
+ *
+ * @param code Authorization code returned by the OIDC provider
+ * @param state State of the authorization request
+ */
+export function fetchOidcLogin(code: string, state: string) {
+  return request<Api.Auth.LoginToken>({
+    url: '/auth/oidc/callback',
+    method: 'post',
+    data: {
+      code,
+      state
+    }
+  });
+}
+
+/**
  * Refresh token
  *
  * @param refreshToken Refresh token
